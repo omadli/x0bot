@@ -1,0 +1,36 @@
+name: Deploy to AWS EC2
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: SSH orqali ulanish va botni qayta ishga tushirish
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          # Agar kalit parolli bo'lsa (passphrase), uni ham secretga qo'shing
+          # passphrase: ${{ secrets.SSH_PASSPHRASE }} 
+          script: |
+            cd /home/ubuntu/x0bot
+            git pull origin main
+            
+            # Python dependency'larni yangilash
+            source venv/bin/activate
+            pip install -r requirements.txt
+            
+            # .env faylini yaratish yoki BOT_TOKEN ni yangilash
+            echo "BOT_TOKEN=${{ secrets.BOT_TOKEN }}" > .env
+
+            # Servislarni restart qilish
+            sudo systemctl restart x0bot.service
