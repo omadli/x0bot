@@ -30,5 +30,5 @@ jobs:
             # .env faylini yaratish yoki BOT_TOKEN ni yangilash
             echo "BOT_TOKEN=${{ secrets.BOT_TOKEN }}" > .env
 
-            # Servislarni restart qilish (parol stdin orqali sudo ga uzatiladi)
-            echo "${{ secrets.SERVER_PASSWORD }}" | sudo -S systemctl restart x0bot.service
+            # Servislarni restart qilish
+            sudo systemctl restart x0bot.service
