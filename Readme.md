@@ -4,7 +4,7 @@ Ushbu bot orqali Telegramdagi istalgan chatda (shaxsiy yozishmalar yoki guruhlar
 
 Bot Python va [Aiogram v3](https://docs.aiogram.dev/) kutubxonasida yozilgan bo'lib, **hech qanday ma'lumotlar bazasidan (database) foydalanmaydi**. O'yinning barcha holati bevosita tugmalardagi `callback_data` ichida saqlanadi. Bu botning o'ta tez va xotiraga bosimsiz ishlashini ta'minlaydi.
 
-🤖 **Ishlab turgan bot (Live Demo):** [@xva0robot](https://t.me/xva0robot)
+🤖 **Ishlab turgan bot (Live Demo):** [@x0_uzbot](https://t.me/x0_uzbot)
 
 ## ✨ Imkoniyatlari
 

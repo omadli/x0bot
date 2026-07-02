@@ -1,4 +1,4 @@
-name: Deploy to AWS EC2
+name: Deploy to Server
 
 on:
   push:
@@ -8,8 +8,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: aws
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -19,9 +18,7 @@ jobs:
         with:
           host: ${{ secrets.SERVER_IP }}
           username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          # Agar kalit parolli bo'lsa (passphrase), uni ham secretga qo'shing
-          # passphrase: ${{ secrets.SSH_PASSPHRASE }} 
+          password: ${{ secrets.SERVER_PASSWORD }}
           script: |
             cd /home/ubuntu/x0bot
             git pull origin main
